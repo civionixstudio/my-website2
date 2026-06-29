@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARACHNIS — Born From Darkness. Built For The Night.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-outer"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-symbol">◈</span>
+        <span class="logo-text">ARACHNIS</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#story" data-magnetic>STORY</a></li>
+        <li><a href="#powers" data-magnetic>POWERS</a></li>
+        <li><a href="#suit" data-magnetic>SUIT</a></li>
+        <li><a href="#gallery" data-magnetic>GALLERY</a></li>
+        <li><a href="#contact" data-magnetic>CONTACT</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="btn-glow" data-magnetic>ENTER THE GRID</button>
+      </div>
+      <div class="nav-burger" id="navBurger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu">
+    <ul>
+      <li><a href="#story">STORY</a></li>
+      <li><a href="#powers">POWERS</a></li>
+      <li><a href="#suit">SUIT</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-rain" id="heroRain"></div>
+    <div class="hero-fog"></div>
+    <div class="hero-web-bg" id="heroWeb"></div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">YEAR 2087 · CITY OF NEXUS</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="title-line" data-text="BORN">BORN</span>
+        <span class="title-line accent-blue" data-text="FROM">FROM</span>
+        <span class="title-line" data-text="DARKNESS">DARKNESS</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">The city never sleeps. Neither does its guardian.<br>One thread holds everything together.</p>
+      <div class="hero-buttons" id="heroButtons">
+        <button class="btn-primary" data-magnetic>
+          <span class="btn-bg"></span>
+          <span class="btn-text">ENTER THE WEB</span>
+          <span class="btn-glow-ring"></span>
+        </button>
+        <button class="btn-secondary" data-magnetic>
+          <span class="btn-text">WATCH THE STORY</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polygon points="3,1 15,8 3,15" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat"><span class="stat-num" data-count="3.2">0</span><span class="stat-unit">M+</span><span class="stat-label">Lives Protected</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-count="847">0</span><span class="stat-unit">K</span><span class="stat-label">Threats Neutralized</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-count="99.8">0</span><span class="stat-unit">%</span><span class="stat-label">Mission Success</span></div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" id="heroScrollHint">
+      <div class="scroll-line"></div>
+      <span>SCROLL TO ENTER</span>
+    </div>
+  </section>
+
+  <!-- ===== STORY SECTION ===== -->
+  <section id="story" class="section-story">
+    <div class="story-bg-parallax" id="storyBg"></div>
+    <div class="story-particles" id="storyParticles"></div>
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text-col" data-reveal>
+          <div class="section-label">— ORIGIN STORY</div>
+          <h2 class="section-title">The Night<br><em>Changed</em><br>Everything</h2>
+          <p class="story-body">A synthetic neurotoxin. A genetic cascade. A transformation no one could have predicted. When the breach happened in NexusCorp's quantum research division, one scientist survived — and emerged as something entirely new.</p>
+          <p class="story-body">Not a weapon. Not a soldier. A guardian woven from the same dark matter that holds the city's grid together.</p>
+          <div class="story-quote">
+            <span class="quote-mark">❝</span>
+            <p>The web doesn't trap. It connects.<br>And I hold every thread.</p>
+          </div>
+        </div>
+        <div class="story-visual-col" id="storyVisual">
+          <div class="story-orb-container">
+            <div class="story-orb" id="storyOrb">
+              <div class="orb-inner"></div>
+              <div class="orb-ring orb-ring-1"></div>
+              <div class="orb-ring orb-ring-2"></div>
+              <div class="orb-ring orb-ring-3"></div>
+              <div class="orb-web"></div>
+              <div class="orb-particles" id="orbParticles"></div>
+            </div>
+          </div>
+          <div class="story-floating-ui">
+            <div class="float-card float-card-1">
+              <div class="fc-dot red"></div>
+              <span>THREAT DETECTED</span>
+            </div>
+            <div class="float-card float-card-2">
+              <div class="fc-dot blue"></div>
+              <span>NEURAL LINK: ACTIVE</span>
+            </div>
+            <div class="float-card float-card-3">
+              <div class="fc-dot green"></div>
+              <span>CITY GRID: STABLE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POWERS SECTION ===== -->
+  <section id="powers" class="section-powers">
+    <div class="powers-bg-grid"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">— CAPABILITIES</div>
+        <h2 class="section-title">Core<br><em>Power</em> Matrix</h2>
+        <p class="section-desc">Every ability engineered at the molecular level. Every system calibrated for urban warfare at 2,000 feet above sea level.</p>
+      </div>
+      <div class="powers-grid" id="powersGrid">
+        <div class="power-card" data-power-card>
+          <div class="card-glow-border"></div>
+          <div class="card-inner">
+            <div class="power-icon">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="30" r="20" stroke="#E3000F" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <path d="M30 10 Q40 20 30 30 Q20 40 30 50" stroke="#E3000F" stroke-width="2" fill="none"/>
+                <path d="M10 30 Q20 20 30 30 Q40 40 50 30" stroke="#0080FF" stroke-width="2" fill="none"/>
+                <circle cx="30" cy="30" r="4" fill="#E3000F"/>
+              </svg>
+            </div>
+            <h3 class="power-title">Quantum Web</h3>
+            <p class="power-desc">Nano-filaments stronger than carbon nanotubes, deployed at 340 mph with molecular anchor precision.</p>
+            <div class="power-stat-bar"><div class="psb-fill" style="--pct:94%"></div></div>
+            <span class="power-pct">94% Tensile Efficiency</span>
+          </div>
+        </div>
+        <div class="power-card" data-power-card>
+          <div class="card-glow-border"></div>
+          <div class="card-inner">
+            <div class="power-icon">
+              <svg viewBox="0 0 60 60" fill="none">
+                <polygon points="30,5 55,20 55,40 30,55 5,40 5,20" stroke="#0080FF" stroke-width="1.5" fill="none"/>
+                <polygon points="30,15 45,22.5 45,37.5 30,45 15,37.5 15,22.5" stroke="#0080FF" stroke-width="1" fill="rgba(0,128,255,0.1)"/>
+                <circle cx="30" cy="30" r="6" fill="#0080FF"/>
+                <path d="M30 5 L30 15 M55 20 L45 22.5 M55 40 L45 37.5 M30 55 L30 45 M5 40 L15 37.5 M5 20 L15 22.5" stroke="#0080FF" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="power-title">Precognition Field</h3>
+            <p class="power-desc">Electromagnetic field receptor maps threats 0.8 seconds before contact. Near-perfect dodge matrix.</p>
+            <div class="power-stat-bar"><div class="psb-fill" style="--pct:99%;--color:#0080FF"></div></div>
+            <span class="power-pct">99% Threat Anticipation</span>
+          </div>
+        </div>
+        <div class="power-card" data-power-card>
+          <div class="card-glow-border"></div>
+          <div class="card-inner">
+            <div class="power-icon">
+              <svg viewBox="0 0 60 60" fill="none">
+                <path d="M10 50 L30 10 L50 50" stroke="#E3000F" stroke-width="2" fill="none"/>
+                <path d="M17 38 L43 38" stroke="#E3000F" stroke-width="1.5"/>
+                <path d="M30 10 L30 50" stroke="rgba(227,0,15,0.3)" stroke-width="1" stroke-dasharray="3 2"/>
+                <circle cx="30" cy="10" r="3" fill="#E3000F"/>
+                <circle cx="10" cy="50" r="3" fill="#E3000F"/>
+                <circle cx="50" cy="50" r="3" fill="#E3000F"/>
+                <path d="M22 30 L30 24 L38 30" stroke="#0080FF" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="power-title">Structural Adhesion</h3>
+            <p class="power-desc">Van der Waals force multiplication across 600K micro-setae per square centimeter. Climb anything.</p>
+            <div class="power-stat-bar"><div class="psb-fill" style="--pct:87%"></div></div>
+            <span class="power-pct">87% Surface Compatibility</span>
+          </div>
+        </div>
+        <div class="power-card" data-power-card>
+          <div class="card-glow-border"></div>
+          <div class="card-inner">
+            <div class="power-icon">
+              <svg viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="22" stroke="#0080FF" stroke-width="1" fill="none" stroke-dasharray="6 3"/>
+                <circle cx="30" cy="30" r="14" stroke="#E3000F" stroke-width="1.5" fill="none"/>
+                <path d="M30 16 L30 8 M44 30 L52 30 M30 44 L30 52 M16 30 L8 30" stroke="#0080FF" stroke-width="2"/>
+                <path d="M41.6 18.4 L47.3 12.7 M41.6 41.6 L47.3 47.3 M18.4 41.6 L12.7 47.3 M18.4 18.4 L12.7 12.7" stroke="rgba(0,128,255,0.5)" stroke-width="1.5"/>
+                <circle cx="30" cy="30" r="5" fill="#E3000F"/>
+              </svg>
+            </div>
+            <h3 class="power-title">Neural Interface</h3>
+            <p class="power-desc">Direct synaptic link to the city's quantum network. Real-time threat mapping across 14,000 nodes.</p>
+            <div class="power-stat-bar"><div class="psb-fill" style="--pct:91%;--color:#0080FF"></div></div>
+            <span class="power-pct">91% Network Coverage</span>
+          </div>
+        </div>
+        <div class="power-card" data-power-card>
+          <div class="card-glow-border"></div>
+          <div class="card-inner">
+            <div class="power-icon">
+              <svg viewBox="0 0 60 60" fill="none">
+                <path d="M15 45 Q30 5 45 45" stroke="#E3000F" stroke-width="2" fill="none"/>
+                <path d="M20 40 Q30 15 40 40" stroke="#0080FF" stroke-width="1.5" fill="none"/>
+                <path d="M10 45 L50 45" stroke="rgba(227,0,15,0.3)" stroke-width="1"/>
+                <circle cx="30" cy="20" r="5" fill="none" stroke="#E3000F" stroke-width="1.5"/>
+                <path d="M26 17 L30 15 L34 17" stroke="#E3000F" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="power-title">Kinetic Overload</h3>
+            <p class="power-desc">Biomechanical force multiplier delivers 40× baseline human impact. Precision strike capability.</p>
+            <div class="power-stat-bar"><div class="psb-fill" style="--pct:96%"></div></div>
+            <span class="power-pct">4000% Force Amplification</span>
+          </div>
+        </div>
+        <div class="power-card" data-power-card>
+          <div class="card-glow-border"></div>
+          <div class="card-inner">
+            <div class="power-icon">
+              <svg viewBox="0 0 60 60" fill="none">
+                <rect x="15" y="15" width="30" height="30" rx="4" stroke="#0080FF" stroke-width="1.5" fill="none"/>
+                <rect x="22" y="22" width="16" height="16" rx="2" stroke="#E3000F" stroke-width="1" fill="rgba(227,0,15,0.15)"/>
+                <path d="M30 8 L30 15 M52 30 L45 30 M30 52 L30 45 M8 30 L15 30" stroke="#0080FF" stroke-width="2"/>
+                <circle cx="30" cy="30" r="3" fill="#0080FF"/>
+              </svg>
+            </div>
+            <h3 class="power-title">Adaptive Camouflage</h3>
+            <p class="power-desc">Chromatophore mesh replicates ambient light signature. Full-spectrum invisibility in under 0.3 seconds.</p>
+            <div class="power-stat-bar"><div class="psb-fill" style="--pct:78%;--color:#0080FF"></div></div>
+            <span class="power-pct">99.7% Light Absorption</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUIT SHOWCASE ===== -->
+  <section id="suit" class="section-suit">
+    <div class="suit-bg"></div>
+    <canvas id="suitCanvas"></canvas>
+    <div class="container suit-container">
+      <div class="suit-info" data-reveal>
+        <div class="section-label">— MARK VII EXOSUIT</div>
+        <h2 class="section-title">The<br><em>Apex</em><br>Platform</h2>
+        <ul class="suit-specs">
+          <li data-spec>
+            <span class="spec-icon">◈</span>
+            <div>
+              <strong>Nano-Weave Shell</strong>
+              <p>Self-repairing graphene-silk composite rated for ballistic Grade-6 impacts</p>
+            </div>
+          </li>
+          <li data-spec>
+            <span class="spec-icon">◈</span>
+            <div>
+              <strong>Quantum Core</strong>
+              <p>Cold-fusion micro-reactor powering 48 hours of continuous operation</p>
+            </div>
+          </li>
+          <li data-spec>
+            <span class="spec-icon">◈</span>
+            <div>
+              <strong>Neural HUD</strong>
+              <p>360° holographic display projected directly onto retinal surface</p>
+            </div>
+          </li>
+          <li data-spec>
+            <span class="spec-icon">◈</span>
+            <div>
+              <strong>Web Cartridges</strong>
+              <p>Bio-synthetic polymer loaded at 12,000 PSI with 0.06s deployment</p>
+            </div>
+          </li>
+        </ul>
+        <button class="btn-primary" data-magnetic>
+          <span class="btn-bg"></span>
+          <span class="btn-text">VIEW FULL SCHEMATICS</span>
+          <span class="btn-glow-ring"></span>
+        </button>
+      </div>
+      <div class="suit-visual" id="suitVisual">
+        <div class="suit-orb-wrap">
+          <div class="suit-main-orb" id="suitOrb">
+            <div class="som-core"></div>
+            <div class="som-hex-grid"></div>
+            <div class="som-ring som-ring-1"></div>
+            <div class="som-ring som-ring-2"></div>
+            <div class="som-ring som-ring-3"></div>
+            <div class="som-web-lines" id="suitWebLines"></div>
+            <div class="som-data-streams" id="suitDataStreams"></div>
+          </div>
+        </div>
+        <div class="suit-hud">
+          <div class="hud-el hud-top-left">
+            <div class="hud-label">CORE TEMP</div>
+            <div class="hud-val">37.4°C</div>
+          </div>
+          <div class="hud-el hud-top-right">
+            <div class="hud-label">THREAT LEVEL</div>
+            <div class="hud-val red">MINIMAL</div>
+          </div>
+          <div class="hud-el hud-bot-left">
+            <div class="hud-label">POWER</div>
+            <div class="hud-val">94.7%</div>
+          </div>
+          <div class="hud-el hud-bot-right">
+            <div class="hud-label">ALTITUDE</div>
+            <div class="hud-val">842m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section id="timeline" class="section-timeline">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">— CHRONICLES</div>
+        <h2 class="section-title">The<br><em>Timeline</em></h2>
+      </div>
+      <div class="timeline-track" id="timelineTrack">
+        <div class="tl-spine"></div>
+        <div class="timeline-item tl-left" data-tl>
+          <div class="tl-node"><div class="tl-node-dot"></div><div class="tl-node-ring"></div></div>
+          <div class="tl-card">
+            <div class="tl-year">2081</div>
+            <h3 class="tl-title">The Accident</h3>
+            <p class="tl-desc">Quantum reactor breach at NexusCorp Level-7 lab. One survivor. One transformation no protocol had prepared for.</p>
+          </div>
+        </div>
+        <div class="timeline-item tl-right" data-tl>
+          <div class="tl-node"><div class="tl-node-dot"></div><div class="tl-node-ring"></div></div>
+          <div class="tl-card">
+            <div class="tl-year">2082</div>
+            <h3 class="tl-title">First Emergence</h3>
+            <p class="tl-desc">Nexus City's blackout. Three boroughs saved by a figure moving between towers at 200 mph. First confirmed sighting.</p>
+          </div>
+        </div>
+        <div class="timeline-item tl-left" data-tl>
+          <div class="tl-node"><div class="tl-node-dot"></div><div class="tl-node-ring"></div></div>
+          <div class="tl-card">
+            <div class="tl-year">2083</div>
+            <h3 class="tl-title">Mark I Exosuit</h3>
+            <p class="tl-desc">First prototype deployed. Rudimentary web-shooter system. 4-hour operational window. But it was enough.</p>
+          </div>
+        </div>
+        <div class="timeline-item tl-right" data-tl>
+          <div class="tl-node"><div class="tl-node-dot"></div><div class="tl-node-ring"></div></div>
+          <div class="tl-card">
+            <div class="tl-year">2085</div>
+            <h3 class="tl-title">The Web Network</h3>
+            <p class="tl-desc">Neural integration with the city grid. 14,000 nodes. Real-time threat mapping across the entire metro area.</p>
+          </div>
+        </div>
+        <div class="timeline-item tl-left" data-tl>
+          <div class="tl-node"><div class="tl-node-dot"></div><div class="tl-node-ring"></div></div>
+          <div class="tl-card">
+            <div class="tl-year">2087</div>
+            <h3 class="tl-title">Mark VII — NOW</h3>
+            <p class="tl-desc">The apex platform. Every system perfected. Nexus City is no longer just defended. It is woven into the web.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="section-gallery">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">— FIELD OPERATIONS</div>
+        <h2 class="section-title">In<br><em>Action</em></h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card gc-large" data-gallery-card>
+          <div class="gc-bg gc-bg-1"></div>
+          <div class="gc-overlay"></div>
+          <div class="gc-content">
+            <div class="gc-tag">DISTRICT 7</div>
+            <h3 class="gc-title">Midtown Grid Breach</h3>
+            <p class="gc-meta">March 2087 · 03:14 AM</p>
+          </div>
+          <div class="gc-glow"></div>
+        </div>
+        <div class="gallery-card gc-small" data-gallery-card>
+          <div class="gc-bg gc-bg-2"></div>
+          <div class="gc-overlay"></div>
+          <div class="gc-content">
+            <div class="gc-tag">NEURAL HUD</div>
+            <h3 class="gc-title">Target Lock</h3>
+            <p class="gc-meta">Apr 2087</p>
+          </div>
+          <div class="gc-glow"></div>
+        </div>
+        <div class="gallery-card gc-small" data-gallery-card>
+          <div class="gc-bg gc-bg-3"></div>
+          <div class="gc-overlay"></div>
+          <div class="gc-content">
+            <div class="gc-tag">ALTITUDE</div>
+            <h3 class="gc-title">Freefall Intercept</h3>
+            <p class="gc-meta">May 2087</p>
+          </div>
+          <div class="gc-glow"></div>
+        </div>
+        <div class="gallery-card gc-medium" data-gallery-card>
+          <div class="gc-bg gc-bg-4"></div>
+          <div class="gc-overlay"></div>
+          <div class="gc-content">
+            <div class="gc-tag">WEB FORMATION</div>
+            <h3 class="gc-title">Quantum Net Deployment</h3>
+            <p class="gc-meta">Jun 2087</p>
+          </div>
+          <div class="gc-glow"></div>
+        </div>
+        <div class="gallery-card gc-medium" data-gallery-card>
+          <div class="gc-bg gc-bg-5"></div>
+          <div class="gc-overlay"></div>
+          <div class="gc-content">
+            <div class="gc-tag">NIGHT OPS</div>
+            <h3 class="gc-title">Stealth Approach</h3>
+            <p class="gc-meta">Jun 2087</p>
+          </div>
+          <div class="gc-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO SECTION ===== -->
+  <section id="video-section" class="section-video">
+    <div class="video-bg"></div>
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">— MISSION DEBRIEF</div>
+        <h2 class="section-title">The<br><em>Nexus</em> Files</h2>
+      </div>
+      <div class="video-player" id="videoPlayer">
+        <div class="vp-screen">
+          <div class="vp-scene" id="vpScene">
+            <div class="vp-building vp-b1"></div>
+            <div class="vp-building vp-b2"></div>
+            <div class="vp-building vp-b3"></div>
+            <div class="vp-building vp-b4"></div>
+            <div class="vp-building vp-b5"></div>
+            <div class="vp-fog"></div>
+            <div class="vp-web-lines" id="vpWebLines"></div>
+            <div class="vp-text-overlay">
+              <div class="vp-title">NEXUS CHRONICLES</div>
+              <div class="vp-subtitle">EPISODE 01: THE THREAD BETWEEN WORLDS</div>
+            </div>
+            <div class="vp-scanlines"></div>
+          </div>
+          <div class="vp-play-btn" id="vpPlayBtn">
+            <div class="vp-play-icon">
+              <div class="vp-play-ring"></div>
+              <svg viewBox="0 0 40 40" fill="none"><polygon points="12,8 34,20 12,32" fill="white"/></svg>
+            </div>
+          </div>
+          <div class="vp-equalizer" id="vpEq">
+            <div class="vp-eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="vp-controls">
+          <div class="vp-ctrl-left">
+            <button class="vp-btn" id="vpPlayPause">▶ PLAY</button>
+            <div class="vp-time">00:00 / 48:32</div>
+          </div>
+          <div class="vp-progress-wrap">
+            <div class="vp-progress-bar">
+              <div class="vp-progress-fill" id="vpProgressFill"></div>
+              <div class="vp-progress-head" id="vpProgressHead"></div>
+            </div>
+          </div>
+          <div class="vp-ctrl-right">
+            <button class="vp-btn">⤢ FULL</button>
+            <button class="vp-btn">◈ 4K</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section-faq">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">— FREQUENTLY ASKED</div>
+        <h2 class="section-title">Questions<br>From the<br><em>Grid</em></h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item" data-faq>
+          <div class="faq-question">
+            <span class="fq-text">How is the quantum web deployed at such velocity?</span>
+            <span class="fq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>The web cartridge operates on a compressed bio-polymer matrix pressurized at 12,000 PSI. Upon trigger activation, a micro-burst valve releases the filament through a nano-nozzle array, achieving initial velocity of 340 mph within 6 centimeters of ejection.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq>
+          <div class="faq-question">
+            <span class="fq-text">What powers the Mark VII Exosuit continuously?</span>
+            <span class="fq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>A cold-fusion micro-reactor sits at the suit's core, converting trace atmospheric helium-3 into usable power through quantum tunneling. The system achieves 48-hour operational windows and recharges during kinetic movement — the suit generates energy as the wearer moves.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq>
+          <div class="faq-question">
+            <span class="fq-text">How does the neural interface avoid signal interception?</span>
+            <span class="fq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>All synaptic transmissions operate on a rotating 2048-bit quantum-entangled frequency band. Each packet is encrypted at the neurological level before broadcast. There is no consistent signal to intercept — the frequency changes 10,000 times per second.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq>
+          <div class="faq-question">
+            <span class="fq-text">Can the adaptive camouflage conceal at infrared wavelengths?</span>
+            <span class="fq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. The chromatophore mesh includes thermoreflective cells that can actively mask thermal signature to within 0.5°C of ambient temperature. Full-spectrum concealment covers visible, near-infrared, and short-wave infrared — the three primary sensor bands used by modern surveillance systems.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq>
+          <div class="faq-question">
+            <span class="fq-text">What is the recovery time after structural adhesion use?</span>
+            <span class="fq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>The setae retract within 0.08 seconds via a myoelectric signal from the neural interface. Repeated use creates micro-fatigue in the adhesive mesh after approximately 6,000 cycles — well beyond any single operational engagement. Field replacement takes 12 seconds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section id="contact" class="section-newsletter">
+    <div class="nl-bg-web" id="nlWebBg"></div>
+    <div class="container">
+      <div class="newsletter-card" id="newsletterCard">
+        <div class="nl-glow-top"></div>
+        <div class="nl-glow-bottom"></div>
+        <div class="nl-content" data-reveal>
+          <div class="section-label">— JOIN THE GRID</div>
+          <h2 class="nl-title">Access the<br><em>Network</em></h2>
+          <p class="nl-desc">Real-time threat alerts. Mission dispatches. Classified field reports. Cleared personnel only.</p>
+          <div class="nl-form" id="nlForm">
+            <div class="nl-input-wrap">
+              <input type="email" class="nl-input" id="nlInput" placeholder="ENTER CLEARANCE CODE — YOUR EMAIL" autocomplete="off" />
+              <div class="nl-input-line"></div>
+              <div class="nl-input-glow"></div>
+            </div>
+            <button class="btn-primary nl-btn" id="nlSubmit" data-magnetic>
+              <span class="btn-bg"></span>
+              <span class="btn-text">REQUEST ACCESS</span>
+              <span class="btn-glow-ring"></span>
+            </button>
+          </div>
+          <p class="nl-legal">Transmissions are encrypted. No data leaves the web. Unsubscribe at any time with a single command.</p>
+        </div>
+        <div class="nl-stats-row">
+          <div class="nl-stat"><strong>14,203</strong><span>Operatives Active</span></div>
+          <div class="nl-stat-div"></div>
+          <div class="nl-stat"><strong>DAILY</strong><span>Threat Briefings</span></div>
+          <div class="nl-stat-div"></div>
+          <div class="nl-stat"><strong>ZERO</strong><span>Data Breaches</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer" class="section-footer">
+    <div class="footer-grid-bg" id="footerGrid"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-symbol">◈</span>
+            <span class="logo-text">ARACHNIS</span>
+          </div>
+          <p class="footer-tagline">Born from the dark between towers.<br>Woven into the city's DNA.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" data-magnetic aria-label="Network">◈</a>
+            <a href="#" class="social-icon" data-magnetic aria-label="Grid">⬡</a>
+            <a href="#" class="social-icon" data-magnetic aria-label="Transmit">◉</a>
+            <a href="#" class="social-icon" data-magnetic aria-label="Signal">⬢</a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">MISSION</h4>
+          <ul>
+            <li><a href="#story">Origin</a></li>
+            <li><a href="#powers">Powers</a></li>
+            <li><a href="#suit">The Suit</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">INTEL</h4>
+          <ul>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#video-section">Archives</a></li>
+            <li><a href="#faq">Field FAQ</a></li>
+            <li><a href="#contact">Join Grid</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">NETWORK</h4>
+          <ul>
+            <li><a href="#">Clearance Levels</a></li>
+            <li><a href="#">Threat Database</a></li>
+            <li><a href="#">Operative Portal</a></li>
+            <li><a href="#">Emergency Protocol</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-line"></div>
+        <div class="footer-bottom-content">
+          <p class="footer-copy">© 2087 ARACHNIS NETWORK. ALL TRANSMISSIONS CLASSIFIED.</p>
+          <p class="footer-copy">NEXUS CITY GRID — SECTOR 7-ALPHA</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
